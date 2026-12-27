@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Demo — Hardware Engineer Portfolio</title>
+<meta name="description" content="Trang demo đơn giản cho hồ sơ/portfolio của một kỹ sư phần cứng (hardware engineer). Nội dung ở đây là placeholder, sẽ thay bằng nội dung thật sau." />
+<style>
+  :root {
+    --accent: #3c4cf4;
+    --accent-dark: #2b39c9;
+    --navy: #0a0b13;
+    --navy-soft: #14151f;
+    --ink: #14141c;
+    --light: #f4f5fa;
+    --light-soft: #e7e8f1;
+    --muted: #5b5e70;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { text-decoration: none; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: #fff;
+  }
+  .glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .glow.a { top: -96px; left: -96px; width: 320px; height: 320px; background: var(--accent); }
+  .glow.b { bottom: -128px; right: 0; width: 384px; height: 384px; background: var(--accent-dark); }
+  .hero-inner { position: relative; padding: 96px 24px 120px; }
+  .eyebrow {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--accent);
+  }
+  h1 { font-size: 56px; margin: 16px 0 4px; letter-spacing: -0.02em; }
+  .role { font-size: 22px; color: rgba(255,255,255,0.8); margin: 0 0 24px; }
+  .lede { max-width: 640px; color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.6; margin: 0 0 32px; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 9999px;
+    font-size: 14px; font-weight: 600;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  section { padding: 80px 0; }
+  h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 32px; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .skill {
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--light-soft); background: var(--light);
+    border-radius: 12px; padding: 12px 16px; font-size: 14px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); flex-shrink: 0; }
+
+  .section-light { background: var(--light); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    border: 1px solid var(--light-soft); background: #fff; border-radius: 16px;
+    padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .tag {
+    display: inline-block; background: rgba(60,76,244,0.1); color: var(--accent);
+    border-radius: 9999px; padding: 4px 12px; font-size: 12px; font-weight: 500;
+  }
+  .card h3 { font-size: 18px; margin: 16px 0 8px; }
+  .card p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  .exp-item { border-left: 2px solid var(--accent); padding-left: 24px; margin-bottom: 24px; }
+  .exp-item .time { font-size: 14px; font-weight: 500; color: var(--muted); margin: 0; }
+  .exp-item h3 { font-size: 18px; margin: 4px 0 8px; }
+  .exp-item p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  .contact { background: var(--navy); color: #fff; text-align: center; }
+  .contact p { color: rgba(255,255,255,0.7); margin: 16px 0 0; }
+  .contact .info { margin-top: 24px; font-size: 18px; }
+
+  footer {
+    border-top: 1px solid var(--light-soft); padding: 24px 0; text-align: center;
+    font-size: 12px; color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 36px; }
+    .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Demo website · Hardware Engineer</p>
+      <h1>Nguyễn Văn A</h1>
+      <p class="role">Hardware Engineer — Thiết kế PCB &amp; hệ thống nhúng</p>
+      <p class="lede">
+        Đây là trang demo, nội dung minh hoạ (placeholder). Chuyên thiết kế
+        schematic, layout PCB, review và đo kiểm cho các sản phẩm điện tử —
+        từ bo mạch IoT đến hệ thống công nghiệp.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projects">Xem dự án</a>
+        <a class="btn btn-outline" href="#contact">Liên hệ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Kỹ năng</h2>
+    <div class="skills-grid">
+      <div class="skill"><span class="dot"></span>PCB Design (Altium, KiCad)</div>
+      <div class="skill"><span class="dot"></span>Schematic &amp; Layout Review</div>
+      <div class="skill"><span class="dot"></span>Signal Integrity / Power Integrity</div>
+      <div class="skill"><span class="dot"></span>Embedded C / Firmware cơ bản</div>
+      <div class="skill"><span class="dot"></span>Đo kiểm: Oscilloscope, Logic Analyzer</div>
+      <div class="skill"><span class="dot"></span>DFM / DFT</div>
+    </div>
+  </section>
+
+  <section id="projects" class="section-light">
+    <div class="wrap">
+      <h2>Dự án tiêu biểu</h2>
+      <div class="projects-grid">
+        <div class="card">
+          <span class="tag">PCB 4 lớp</span>
+          <h3>Bo mạch điều khiển IoT</h3>
+          <p>Thiết kế schematic + layout 4 lớp cho thiết bị IoT công nghiệp, tối ưu nhiễu và kích thước.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Power Design</span>
+          <h3>Mạch nguồn DC-DC đa ngõ ra</h3>
+          <p>Thiết kế bộ nguồn chuyển mạch nhiều ngõ ra cho hệ thống nhúng, đạt hiệu suất &gt; 90%.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Test &amp; Validation</span>
+          <h3>Bo test &amp; đo kiểm tự động</h3>
+          <p>Xây dựng jig test và quy trình đo kiểm tự động giúp giảm 40% thời gian kiểm tra sản phẩm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Kinh nghiệm</h2>
+    <div class="exp-item">
+      <p class="time">2022 — nay</p>
+      <h3>Senior Hardware Engineer · Công ty TNHH ABC Electronics</h3>
+      <p>Phụ trách thiết kế và review PCB cho các dòng sản phẩm IoT, dẫn dắt đội kỹ thuật phần cứng.</p>
+    </div>
+    <div class="exp-item">
+      <p class="time">2019 — 2022</p>
+      <h3>Hardware Engineer · Công ty Giải pháp Nhúng XYZ</h3>
+      <p>Thiết kế schematic, layout, và hỗ trợ sản xuất (DFM) cho các board điều khiển công nghiệp.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Liên hệ</h2>
+      <p>Đây là thông tin liên hệ mẫu — sẽ được thay bằng thông tin thật.</p>
+      <p class="info">email@placeholder.com &nbsp;·&nbsp; 0900 000 000</p>
+    </div>
+  </section>
+
+  <footer>Trang demo — dùng để thử nghiệm, chưa phải nội dung chính thức.</footer>
+
+</body>
+</html>
